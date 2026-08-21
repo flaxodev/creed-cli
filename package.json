@@ -1,0 +1,41 @@
+{
+  "name": "creed-cli",
+  "version": "0.1.0",
+  "description": "Use and manage Creed directly from the terminal — agent workflows, scripts and local dev environments.",
+  "type": "module",
+  "bin": {
+    "creed": "./dist/cli.js",
+    "creed-cli": "./dist/cli.js"
+  },
+  "files": ["dist/", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "test:unit": "node --test tests/config.test.ts tests/api.test.ts tests/output.test.ts",
+    "test:integration": "node --test tests/integration.test.ts"
+  },
+  "keywords": ["creed", "cli", "mcp", "ai", "context", "supabase", "nextjs"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/hpbrn/creed-cli.git" },
+  "homepage": "https://creed.md",
+  "bugs": { "url": "https://github.com/hpbrn/creed-cli/issues" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "open": "^10.1.0",
+    "inquirer": "^12.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0"
+  }
+}
