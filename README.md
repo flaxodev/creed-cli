@@ -65,11 +65,19 @@ creed auth login --token xt_read_... --site https://your-creed.example
 ## Local dev
 
 ```bash
+# One command to self-host — no IDE or agent needed (answers: hosting without IDE)
+creed up --yes            # clone + install + setup + supabase start + next dev — warm runs ~3s
+creed up --detach --open  # background + open browser when healthy
+creed up ./creed --port 3001 --no-supabase  # custom dir / hosted Supabase
+creed up --json           # machine-readable
+
+# Granular steps (also available)
 creed init                # git clone + npm i + setup (inside giter/creed checkout or fresh)
 creed setup               # wraps @creed/open installer (env, secrets, Supabase link, migrations)
 creed doctor              # read-only checks (prereqs, env, Supabase, schema)
 creed dev                 # supabase start + next dev -p 3001
 creed dev --no-supabase   # when you run Supabase elsewhere
+# aliases: creed self-host, creed quickstart, creed host
 ```
 
 ## Config
@@ -113,7 +121,7 @@ node dist/cli.js doctor
 - `src/lib/config.ts` — XDG `~/.config/creed/` (0600), `CREED_SITE_URL`/`CREED_TOKEN` env, `normalizeSiteUrl`
 - `src/lib/api.ts` — `POST /mcp` JSON-RPC for OAuth (`creed_at_…`), `GET /api/creed` + `POST /api/creed/proposals` for PAT (`xt_*`), `parseMarkdownSections` fallback
 - `src/lib/auth.ts` — OAuth PKCE + loopback `http://127.0.0.1:<port>/callback`, `open()` browser
-- `src/commands/*` — `auth`, `read`, `write`, `proposals`, `local` (`export`/`pull`/`push`/`doctor`/`setup`/`dev`/`init`/`call`), `config`
+- `src/commands/*` — `auth`, `read`, `write`, `proposals`, `local` (`export`/`pull`/`push`/`doctor`/`setup`/`dev`/`init`/`call`), `up` (`up`/`self-host`/`quickstart`/`host`), `config`
 - `src/utils/output.ts` — `chalk`/`table`/`printJson`
 
 See `giter/creed` for server routes: `packages/creed-app/app/mcp/route.ts`, `packages/creed-app/app/api/creed/*`, `packages/creed-core/creed-data.ts`.

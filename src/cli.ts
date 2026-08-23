@@ -10,6 +10,7 @@ import { registerReadCommands } from "./commands/read.js";
 import { registerWriteCommands } from "./commands/write.js";
 import { registerProposalCommands, registerReviewCommands } from "./commands/proposals.js";
 import { registerLocalCommands } from "./commands/local.js";
+import { registerUpCommand } from "./commands/up.js";
 import { registerConfigCommands } from "./commands/config.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -69,7 +70,9 @@ ${chalk.bold("Examples:")}
   creed call creed_get_section --args '{"sectionId":"beliefs"}' --json
   cat draft.md | creed --agent opencode call creed_update_section --args '{"sectionId":"beliefs"}'
 
-  ${chalk.dim("# local dev")}
+  ${chalk.dim("# local dev — one command to self-host")}
+  creed up --yes                                ${chalk.dim("instant self-host (clone+install+setup+dev, warm ~3s)")}
+  creed up ./creed --port 3001 --detach --open
   creed doctor                                  ${chalk.dim("read-only checks")}
   creed setup                                   ${chalk.dim("interactive installer (inside giter/creed)") }
   creed dev --port 3001
@@ -85,6 +88,7 @@ registerWriteCommands(program);
 registerProposalCommands(program);
 registerReviewCommands(program);
 registerLocalCommands(program);
+registerUpCommand(program);
 registerConfigCommands(program);
 
 // --agent passthrough for `creed --agent cursor call ...`
